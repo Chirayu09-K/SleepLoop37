@@ -47,7 +47,6 @@ flutter:
   uses-material-design: true
 
   # Asset folder for SleepLoop logo
-  assets:
-    - lib/assets/images/SleepLoop_logo.png
+  assets:    
     - assets/images/SleepLoop_logo.png
 

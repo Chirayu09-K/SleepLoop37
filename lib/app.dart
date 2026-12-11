@@ -6,17 +6,7 @@ class SleepLoopApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'SleepLoop',
-      theme: ThemeData(
-        scaffoldBackgroundColor: Colors.white,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF0F172A),
-          primary: const Color(0xFF0F172A),
-        ),
-        useMaterial3: true,
-      ),
-      home: const SplashPage(),
-    );
+    return MaterialApp(title: 'SleepLoop',
+    home: const SplashPage());
   }
 }
