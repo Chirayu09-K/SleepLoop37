@@ -78,7 +78,7 @@ class _LoginPageState extends State<LoginPage> {
               const SizedBox(height: 20),
 
               Image.asset(
-                'lib/assets/images/SleepLoop_logo.png',
+                'assets/images/SleepLoop_logo.png',
                 height: 90,
                 width: 90,
               ),

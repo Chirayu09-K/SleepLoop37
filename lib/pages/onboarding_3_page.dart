@@ -35,7 +35,7 @@ class Onboarding3Page extends StatelessWidget {
               const SizedBox(height: 10),
               // Logo
               Image.asset(
-                'lib/assets/images/SleepLoop_logo.png',
+                'assets/images/SleepLoop_logo.png',
                 height: 100,
                 width: 100,
                 errorBuilder: (context, error, stackTrace) {

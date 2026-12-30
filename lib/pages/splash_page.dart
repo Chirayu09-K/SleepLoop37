@@ -45,7 +45,7 @@ class _SplashPageState extends State<SplashPage> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Image.asset(
-                'lib/assets/images/SleepLoop_logo.png',
+                'assets/images/SleepLoop_logo.png',
                 height: 120,
                 width: 120,
                 errorBuilder: (context, error, stackTrace) {

@@ -120,7 +120,7 @@ class _RegisterPageState extends State<RegisterPage> {
               const SizedBox(height: 10),
 
               Image.asset(
-                'lib/assets/images/SleepLoop_logo.png',
+                'assets/images/SleepLoop_logo.png',
                 height: 80,
                 width: 80,
               ),
