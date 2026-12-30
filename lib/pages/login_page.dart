@@ -25,7 +25,40 @@ class _LoginPageState extends State<LoginPage> {
     super.dispose();
   }
 
+  void _showValidationError(String message) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(message),
+        backgroundColor: const Color(0xFFDC2626),
+        duration: const Duration(seconds: 2),
+      ),
+    );
+  }
+
   void _handleLogin() {
+    final email = _emailController.text.trim();
+    final password = _passwordController.text;
+
+    if (email.isEmpty) {
+      _showValidationError('Email cannot be empty.');
+      return;
+    }
+
+    if (!email.endsWith('@gmail.com')) {
+      _showValidationError('Email must end with @gmail.com.');
+      return;
+    }
+
+    if (password.isEmpty) {
+      _showValidationError('Password cannot be empty.');
+      return;
+    }
+
+    if (password.length < 6) {
+      _showValidationError('Password must contain at least 6 characters.');
+      return;
+    }
+
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(builder: (context) => const DashboardPage()),

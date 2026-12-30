@@ -33,8 +33,65 @@ class _RegisterPageState extends State<RegisterPage> {
     super.dispose();
   }
 
-  /// Handles registration without validation.
+  void _showValidationError(String message) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(message),
+        backgroundColor: const Color(0xFFDC2626),
+        duration: const Duration(seconds: 2),
+      ),
+    );
+  }
+
   void _handleRegister() {
+    final firstName = _firstNameController.text.trim();
+    final lastName = _lastNameController.text.trim();
+    final email = _emailController.text.trim();
+    final phoneNumber = _phoneController.text.trim();
+    final password = _passwordController.text;
+    final confirmPassword = _confirmPasswordController.text;
+    final emailPattern = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
+
+    if (firstName.isEmpty) {
+      _showValidationError('First Name cannot be empty.');
+      return;
+    }
+
+    if (lastName.isEmpty) {
+      _showValidationError('Last Name cannot be empty.');
+      return;
+    }
+
+    if (email.isEmpty) {
+      _showValidationError('Email cannot be empty.');
+      return;
+    }
+
+    if (!emailPattern.hasMatch(email)) {
+      _showValidationError('Please enter a valid email address.');
+      return;
+    }
+
+    if (phoneNumber.isEmpty) {
+      _showValidationError('Phone Number cannot be empty.');
+      return;
+    }
+
+    if (_selectedGender == null) {
+      _showValidationError('Please select a gender.');
+      return;
+    }
+
+    if (password.length < 6) {
+      _showValidationError('Password must contain at least 6 characters.');
+      return;
+    }
+
+    if (confirmPassword != password) {
+      _showValidationError('Confirm Password must match Password.');
+      return;
+    }
+
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
         content: Text('Account successfully created!'),
