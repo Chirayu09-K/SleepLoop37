@@ -4,6 +4,7 @@ import '../theme/theme_data.dart';
 import 'insights_page.dart';
 import 'profile_page.dart';
 import 'sleep_page.dart';
+import '../widgets/custom_bottom_navbar.dart';
 
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
@@ -105,44 +106,14 @@ class _DashboardPageState extends State<DashboardPage> {
           const ProfilePage(),
         ],
       ),
-      bottomNavigationBar: BottomNavigationBar(
-          currentIndex: _selectedIndex,
-          type: BottomNavigationBarType.fixed,
-          backgroundColor: AppTheme.backgroundColor,
-          selectedItemColor: AppTheme.primaryColor,
-          unselectedItemColor: AppTheme.textSecondaryColor,
-          selectedLabelStyle: AppTheme.bodyStyle.copyWith(
-            fontSize: 12,
-            fontWeight: FontWeight.w600,
-            color: AppTheme.primaryColor,
-          ),
-          unselectedLabelStyle: AppTheme.bodyStyle.copyWith(
-            fontSize: 12,
-          ),
-          onTap: (index) {
-            setState(() {
-              _selectedIndex = index;
-            });
-          },
-          items: const [
-            BottomNavigationBarItem(
-              icon: Icon(Icons.home_rounded),
-              label: 'Home',
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.bedtime_rounded),
-              label: 'Sleep',
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.insights_rounded),
-              label: 'Insights',
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.person_rounded),
-              label: 'Profile',
-            ),
-          ],
-        ),
+      bottomNavigationBar: CustomBottomNavBar(
+        selectedIndex: _selectedIndex,
+        onItemSelected: (index) {
+          setState(() {
+            _selectedIndex = index;
+          });
+        },
+      ),
     );
   }
 
