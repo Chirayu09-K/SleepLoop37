@@ -13,15 +13,23 @@ class RegisterPage extends StatefulWidget {
 }
 
 class _RegisterPageState extends State<RegisterPage> {
-  final TextEditingController _fullNameController = TextEditingController();
+  final TextEditingController _firstNameController = TextEditingController();
+  final TextEditingController _lastNameController = TextEditingController();
   final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _phoneController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
+  final TextEditingController _confirmPasswordController =
+      TextEditingController();
+  String? _selectedGender;
 
   @override
   void dispose() {
-    _fullNameController.dispose();
+    _firstNameController.dispose();
+    _lastNameController.dispose();
     _emailController.dispose();
+    _phoneController.dispose();
     _passwordController.dispose();
+    _confirmPasswordController.dispose();
     super.dispose();
   }
 
@@ -100,12 +108,12 @@ class _RegisterPageState extends State<RegisterPage> {
 
               const SizedBox(height: 20),
 
-              // Full Name Input Field
+              // First Name Input Field
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Text(
-                    'Full Name',
+                    'First Name',
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
@@ -114,20 +122,42 @@ class _RegisterPageState extends State<RegisterPage> {
                   ),
                   const SizedBox(height: 6),
                   CustomTextField(
-                    hintText: 'Your Name',
-                    controller: _fullNameController,
+                    hintText: 'Your First Name',
+                    controller: _firstNameController,
                   ),
                 ],
               ),
 
               const SizedBox(height: 16),
 
-              // Email Input Field
+              // Last Name Input Field
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Text(
-                    'Email',
+                    'Last Name',
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      color: Color(0xFF374151),
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  CustomTextField(
+                    hintText: 'Your Last Name',
+                    controller: _lastNameController,
+                  ),
+                ],
+              ),
+
+              const SizedBox(height: 16),
+
+              // Email Address Input Field
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Email Address',
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
@@ -139,6 +169,88 @@ class _RegisterPageState extends State<RegisterPage> {
                     hintText: 'user@gmail.com',
                     controller: _emailController,
                     keyboardType: TextInputType.emailAddress,
+                  ),
+                ],
+              ),
+
+              const SizedBox(height: 16),
+
+              // Phone Number Input Field
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Phone Number',
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      color: Color(0xFF374151),
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  CustomTextField(
+                    hintText: 'Your Phone Number',
+                    controller: _phoneController,
+                    keyboardType: TextInputType.phone,
+                  ),
+                ],
+              ),
+
+              const SizedBox(height: 16),
+
+              // Gender Dropdown Field
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Gender',
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      color: Color(0xFF374151),
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  DropdownButtonFormField<String>(
+                    value: _selectedGender,
+                    decoration: InputDecoration(
+                      hintText: 'Select Gender',
+                      hintStyle: TextStyle(color: Colors.grey.shade400),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 14,
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide(color: Colors.grey.shade300),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: const BorderSide(
+                          color: Color(0xFF0F172A),
+                          width: 1.5,
+                        ),
+                      ),
+                    ),
+                    items: const [
+                      DropdownMenuItem(
+                        value: 'Male',
+                        child: Text('Male'),
+                      ),
+                      DropdownMenuItem(
+                        value: 'Female',
+                        child: Text('Female'),
+                      ),
+                      DropdownMenuItem(
+                        value: 'Others',
+                        child: Text('Others'),
+                      ),
+                    ],
+                    onChanged: (value) {
+                      setState(() {
+                        _selectedGender = value;
+                      });
+                    },
                   ),
                 ],
               ),
@@ -161,6 +273,29 @@ class _RegisterPageState extends State<RegisterPage> {
                   CustomTextField(
                     hintText: 'At least 6 characters',
                     controller: _passwordController,
+                    obscureText: true,
+                  ),
+                ],
+              ),
+
+              const SizedBox(height: 16),
+
+              // Confirm Password Input Field
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Confirm Password',
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      color: Color(0xFF374151),
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  CustomTextField(
+                    hintText: 'Re-enter your password',
+                    controller: _confirmPasswordController,
                     obscureText: true,
                   ),
                 ],
