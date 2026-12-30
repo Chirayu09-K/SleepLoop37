@@ -35,6 +35,41 @@ class DashboardPage extends StatelessWidget {
           style: AppTheme.dashboardBodyStyle,
         ),
       ),
+      bottomNavigationBar: IgnorePointer(
+        child: BottomNavigationBar(
+          currentIndex: 0,
+          type: BottomNavigationBarType.fixed,
+          backgroundColor: AppTheme.backgroundColor,
+          selectedItemColor: AppTheme.primaryColor,
+          unselectedItemColor: AppTheme.textSecondaryColor,
+          selectedLabelStyle: AppTheme.bodyStyle.copyWith(
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
+            color: AppTheme.primaryColor,
+          ),
+          unselectedLabelStyle: AppTheme.bodyStyle.copyWith(
+            fontSize: 12,
+          ),
+          items: const [
+            BottomNavigationBarItem(
+              icon: Icon(Icons.home_rounded),
+              label: 'Home',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.bedtime_rounded),
+              label: 'Sleep',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.insights_rounded),
+              label: 'Insights',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.person_rounded),
+              label: 'Profile',
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
