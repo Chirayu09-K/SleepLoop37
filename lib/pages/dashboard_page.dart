@@ -1,15 +1,25 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/theme_data.dart';
+import 'insights_page.dart';
+import 'profile_page.dart';
+import 'sleep_page.dart';
 
-class DashboardPage extends StatelessWidget {
+class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
+
+  @override
+  State<DashboardPage> createState() => _DashboardPageState();
+}
+
+class _DashboardPageState extends State<DashboardPage> {
+  int _selectedIndex = 0;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppTheme.backgroundColor,
-      appBar: AppBar(
+      appBar: _selectedIndex == 0 ? AppBar(
         automaticallyImplyLeading: false,
         leadingWidth: 52,
         leading: Padding(
@@ -25,8 +35,11 @@ class DashboardPage extends StatelessWidget {
         ),
         backgroundColor: AppTheme.backgroundColor,
         elevation: 0,
-      ),
-      body: SingleChildScrollView(
+      ) : null,
+      body: IndexedStack(
+        index: _selectedIndex,
+        children: [
+          SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -85,11 +98,15 @@ class DashboardPage extends StatelessWidget {
             const SizedBox(height: 12),
             _buildScheduleCard(),
           ],
-        ),
+            ),
+          ),
+          const SleepPage(),
+          const InsightsPage(),
+          const ProfilePage(),
+        ],
       ),
-      bottomNavigationBar: IgnorePointer(
-        child: BottomNavigationBar(
-          currentIndex: 0,
+      bottomNavigationBar: BottomNavigationBar(
+          currentIndex: _selectedIndex,
           type: BottomNavigationBarType.fixed,
           backgroundColor: AppTheme.backgroundColor,
           selectedItemColor: AppTheme.primaryColor,
@@ -102,6 +119,11 @@ class DashboardPage extends StatelessWidget {
           unselectedLabelStyle: AppTheme.bodyStyle.copyWith(
             fontSize: 12,
           ),
+          onTap: (index) {
+            setState(() {
+              _selectedIndex = index;
+            });
+          },
           items: const [
             BottomNavigationBarItem(
               icon: Icon(Icons.home_rounded),
@@ -121,7 +143,6 @@ class DashboardPage extends StatelessWidget {
             ),
           ],
         ),
-      ),
     );
   }
 
