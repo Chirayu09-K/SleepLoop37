@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 class AppTheme {
+  static const String fontFamily = 'Poppins';
   static const Color backgroundColor = Colors.white;
   static const Color primaryColor = Color(0xFF0F172A);
   static const Color textPrimaryColor = Color(0xFF1F2937);
@@ -17,6 +18,7 @@ class AppTheme {
       BorderRadius.all(Radius.circular(12));
 
   static const TextStyle appTitleStyle = TextStyle(
+    fontFamily: fontFamily,
     fontSize: 32,
     fontWeight: FontWeight.bold,
     color: textPrimaryColor,
@@ -24,85 +26,100 @@ class AppTheme {
   );
 
   static const TextStyle onboardingTitleStyle = TextStyle(
+    fontFamily: fontFamily,
     fontSize: 28,
     fontWeight: FontWeight.bold,
     color: textPrimaryColor,
   );
 
   static const TextStyle loginAppTitleStyle = TextStyle(
+    fontFamily: fontFamily,
     fontSize: 26,
     fontWeight: FontWeight.bold,
     color: textPrimaryColor,
   );
 
   static const TextStyle sectionTitleStyle = TextStyle(
+    fontFamily: fontFamily,
     fontSize: 24,
-    fontWeight: FontWeight.bold,
+    fontWeight: FontWeight.w600,
     color: textPrimaryColor,
   );
 
   static const TextStyle registerTitleStyle = TextStyle(
+    fontFamily: fontFamily,
     fontSize: 22,
-    fontWeight: FontWeight.bold,
+    fontWeight: FontWeight.w600,
     color: textPrimaryColor,
   );
 
   static const TextStyle bodyStyle = TextStyle(
+    fontFamily: fontFamily,
     fontSize: 14,
     color: textSecondaryColor,
   );
 
   static const TextStyle onboardingBodyStyle = TextStyle(
+    fontFamily: fontFamily,
     fontSize: 15,
     color: textSecondaryColor,
     height: 1.4,
   );
 
   static const TextStyle fieldLabelStyle = TextStyle(
+    fontFamily: fontFamily,
     fontSize: 14,
-    fontWeight: FontWeight.w600,
+    fontWeight: FontWeight.w500,
     color: textLabelColor,
   );
 
   static const TextStyle mutedBodyStyle = TextStyle(
+    fontFamily: fontFamily,
     fontSize: 14,
     color: textMutedColor,
   );
 
   static const TextStyle featureTitleStyle = TextStyle(
+    fontFamily: fontFamily,
     fontSize: 16,
-    fontWeight: FontWeight.bold,
+    fontWeight: FontWeight.w600,
     color: textPrimaryColor,
   );
 
   static const TextStyle featureDescriptionStyle = TextStyle(
+    fontFamily: fontFamily,
     fontSize: 13,
     color: textSecondaryColor,
   );
 
   static const TextStyle buttonTextStyle = TextStyle(
+    fontFamily: fontFamily,
     fontSize: 16,
-    fontWeight: FontWeight.bold,
+    fontWeight: FontWeight.w600,
     color: Colors.white,
   );
 
   static const TextStyle linkStyle = TextStyle(
+    fontFamily: fontFamily,
     fontSize: 14,
-    fontWeight: FontWeight.bold,
+    fontWeight: FontWeight.w600,
     color: primaryColor,
   );
 
   static const TextStyle appBarTitleStyle = TextStyle(
+    fontFamily: fontFamily,
     color: textPrimaryColor,
-    fontWeight: FontWeight.bold,
+    fontWeight: FontWeight.w600,
   );
 
   static const TextStyle dashboardBodyStyle = TextStyle(
+    fontFamily: fontFamily,
     fontSize: 18,
     color: Colors.grey,
   );
 
   static final ThemeData lightTheme = ThemeData(
+    fontFamily: fontFamily,
     scaffoldBackgroundColor: Colors.white,
     primaryColor: primaryColor,
     colorScheme: ColorScheme.fromSeed(
@@ -126,7 +143,10 @@ class AppTheme {
       ),
     ),
     inputDecorationTheme: const InputDecorationTheme(
-      hintStyle: TextStyle(color: hintColor),
+      hintStyle: TextStyle(
+        fontFamily: fontFamily,
+        color: hintColor,
+      ),
       contentPadding: EdgeInsets.symmetric(
         horizontal: 16,
         vertical: 14,
