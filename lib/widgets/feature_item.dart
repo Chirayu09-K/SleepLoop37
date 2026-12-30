@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/theme_data.dart';
+
 /// A reusable feature item widget displaying an icon, title, and description.
 class FeatureItem extends StatelessWidget {
   final IconData icon;
@@ -20,10 +22,10 @@ class FeatureItem extends StatelessWidget {
         Container(
           padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
-            color: const Color(0xFFF1F5F9), // Light background for icon
-            borderRadius: BorderRadius.circular(12),
+            color: AppTheme.iconBackgroundColor,
+            borderRadius: AppTheme.standardBorderRadius,
           ),
-          child: Icon(icon, color: const Color(0xFF0F172A), size: 24),
+          child: Icon(icon, color: AppTheme.primaryColor, size: 24),
         ),
         const SizedBox(width: 16),
         Expanded(
@@ -32,16 +34,12 @@ class FeatureItem extends StatelessWidget {
             children: [
               Text(
                 title,
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                  color: Color(0xFF1F2937),
-                ),
+                style: AppTheme.featureTitleStyle,
               ),
               const SizedBox(height: 2),
               Text(
                 description,
-                style: const TextStyle(fontSize: 13, color: Color(0xFF6B7280)),
+                style: AppTheme.featureDescriptionStyle,
               ),
             ],
           ),

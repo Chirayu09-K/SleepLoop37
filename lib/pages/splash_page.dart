@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'onboarding_1_page.dart';
+import '../theme/theme_data.dart';
 
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
@@ -38,7 +39,7 @@ class _SplashPageState extends State<SplashPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppTheme.backgroundColor,
       body: SafeArea(
         child: Center(
           child: Column(
@@ -52,27 +53,19 @@ class _SplashPageState extends State<SplashPage> {
                   return const Icon(
                     Icons.nights_stay_rounded,
                     size: 100,
-                    color: Color(0xFF0F172A),
+                    color: AppTheme.primaryColor,
                   );
                 },
               ),
               const SizedBox(height: 24),
               const Text(
                 'SleepLoop',
-                style: TextStyle(
-                  fontSize: 32,
-                  fontWeight: FontWeight.bold,
-                  color: Color(0xFF1F2937),
-                  letterSpacing: 0.5,
-                ),
+                style: AppTheme.appTitleStyle,
               ),
               const SizedBox(height: 8),
               const Text(
                 'Track your sleep. Build better habits.',
-                style: TextStyle(
-                  fontSize: 14,
-                  color: Color(0xFF6B7280),
-                ),
+                style: AppTheme.bodyStyle,
               ),
             ],
           ),

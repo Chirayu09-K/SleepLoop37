@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../widgets/custom_button.dart';
 import '../widgets/feature_item.dart';
+import '../theme/theme_data.dart';
 import 'onboarding_2_page.dart';
 
 class Onboarding1Page extends StatelessWidget {
@@ -17,7 +18,7 @@ class Onboarding1Page extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppTheme.backgroundColor,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(24.0),
@@ -34,7 +35,7 @@ class Onboarding1Page extends StatelessWidget {
                   return const Icon(
                     Icons.nights_stay_rounded,
                     size: 80,
-                    color: Color(0xFF0F172A),
+                    color: AppTheme.primaryColor,
                   );
                 },
               ),
@@ -43,11 +44,7 @@ class Onboarding1Page extends StatelessWidget {
               // Welcome Heading
               const Text(
                 'Welcome to SleepLoop',
-                style: TextStyle(
-                  fontSize: 28,
-                  fontWeight: FontWeight.bold,
-                  color: Color(0xFF1F2937),
-                ),
+                style: AppTheme.onboardingTitleStyle,
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 12),
@@ -55,11 +52,7 @@ class Onboarding1Page extends StatelessWidget {
               // Description
               const Text(
                 'SleepLoop helps you build better sleep habits and improve your sleep routine for a healthier lifestyle.',
-                style: TextStyle(
-                  fontSize: 15,
-                  color: Color(0xFF6B7280),
-                  height: 1.4,
-                ),
+                style: AppTheme.onboardingBodyStyle,
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 40),

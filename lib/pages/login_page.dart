@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../widgets/custom_button.dart';
 import '../widgets/input_field.dart';
+import '../theme/theme_data.dart';
 import 'dashboard_page.dart';
 import 'register_page.dart';
 
@@ -29,7 +30,7 @@ class _LoginPageState extends State<LoginPage> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
-        backgroundColor: const Color(0xFFDC2626),
+        backgroundColor: AppTheme.errorColor,
         duration: const Duration(seconds: 2),
       ),
     );
@@ -68,7 +69,7 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppTheme.backgroundColor,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 32.0),
@@ -87,11 +88,7 @@ class _LoginPageState extends State<LoginPage> {
 
               const Text(
                 'SleepLoop',
-                style: TextStyle(
-                  fontSize: 26,
-                  fontWeight: FontWeight.bold,
-                  color: Color(0xFF1F2937),
-                ),
+                style: AppTheme.loginAppTitleStyle,
               ),
 
               const SizedBox(height: 32),
@@ -100,11 +97,7 @@ class _LoginPageState extends State<LoginPage> {
                 alignment: Alignment.centerLeft,
                 child: Text(
                   'Welcome back',
-                  style: TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
-                    color: Color(0xFF1F2937),
-                  ),
+                  style: AppTheme.sectionTitleStyle,
                 ),
               ),
 
@@ -114,7 +107,7 @@ class _LoginPageState extends State<LoginPage> {
                 alignment: Alignment.centerLeft,
                 child: Text(
                   'Keep building better sleep habits.',
-                  style: TextStyle(fontSize: 14, color: Color(0xFF6B7280)),
+                  style: AppTheme.bodyStyle,
                 ),
               ),
 
@@ -126,11 +119,7 @@ class _LoginPageState extends State<LoginPage> {
                 children: [
                   const Text(
                     'Email',
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: Color(0xFF374151),
-                    ),
+                    style: AppTheme.fieldLabelStyle,
                   ),
                   const SizedBox(height: 6),
                   CustomTextField(
@@ -149,11 +138,7 @@ class _LoginPageState extends State<LoginPage> {
                 children: [
                   const Text(
                     'Password',
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: Color(0xFF374151),
-                    ),
+                    style: AppTheme.fieldLabelStyle,
                   ),
                   const SizedBox(height: 6),
                   CustomTextField(
@@ -174,7 +159,7 @@ class _LoginPageState extends State<LoginPage> {
                     width: 24,
                     child: Checkbox(
                       value: _rememberMe,
-                      activeColor: const Color(0xFF0F172A),
+                      activeColor: AppTheme.primaryColor,
                       onChanged: (bool? newValue) {
                         setState(() {
                           _rememberMe = newValue ?? false;
@@ -185,7 +170,7 @@ class _LoginPageState extends State<LoginPage> {
                   const SizedBox(width: 8),
                   const Text(
                     'Remember me',
-                    style: TextStyle(fontSize: 14, color: Color(0xFF4B5563)),
+                    style: AppTheme.mutedBodyStyle,
                   ),
                 ],
               ),
@@ -203,7 +188,7 @@ class _LoginPageState extends State<LoginPage> {
                 children: [
                   const Text(
                     'New to SleepLoop? ',
-                    style: TextStyle(fontSize: 14, color: Color(0xFF6B7280)),
+                    style: AppTheme.bodyStyle,
                   ),
                   GestureDetector(
                     onTap: () {
@@ -216,11 +201,7 @@ class _LoginPageState extends State<LoginPage> {
                     },
                     child: const Text(
                       'Register',
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.bold,
-                        color: Color(0xFF0F172A),
-                      ),
+                      style: AppTheme.linkStyle,
                     ),
                   ),
                 ],

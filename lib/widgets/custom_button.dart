@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/theme_data.dart';
+
 /// A reusable custom button widget with optional background color.
 class CustomButton extends StatelessWidget {
   final String text;
@@ -20,20 +22,12 @@ class CustomButton extends StatelessWidget {
       height: 52,
       child: ElevatedButton(
         onPressed: onPressed,
-        style: ElevatedButton.styleFrom(
-          backgroundColor: backgroundColor ?? const Color(0xFF0F172A), // Default dark navy blue
-          foregroundColor: Colors.white,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
-          elevation: 0,
-        ),
+        style: backgroundColor == null
+            ? null
+            : ElevatedButton.styleFrom(backgroundColor: backgroundColor),
         child: Text(
           text,
-          style: const TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.bold,
-          ),
+          style: AppTheme.buttonTextStyle,
         ),
       ),
     );

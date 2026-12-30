@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'login_page.dart';
+import '../theme/theme_data.dart';
 
 class DashboardPage extends StatelessWidget {
   const DashboardPage({super.key});
@@ -8,20 +9,17 @@ class DashboardPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppTheme.backgroundColor,
       appBar: AppBar(
         title: const Text(
           'SleepLoop',
-          style: TextStyle(
-            color: Color(0xFF1F2937),
-            fontWeight: FontWeight.bold,
-          ),
+          style: AppTheme.appBarTitleStyle,
         ),
-        backgroundColor: Colors.white,
+        backgroundColor: AppTheme.backgroundColor,
         elevation: 0,
         actions: [
           IconButton(
-            icon: const Icon(Icons.logout, color: Colors.black),
+            icon: const Icon(Icons.logout, color: AppTheme.primaryColor),
             onPressed: () {
               Navigator.pushReplacement(
                 context,
@@ -34,7 +32,7 @@ class DashboardPage extends StatelessWidget {
       body: const Center(
         child: Text(
           'Dashboard Soon to be added',
-          style: TextStyle(fontSize: 18, color: Colors.grey),
+          style: AppTheme.dashboardBodyStyle,
         ),
       ),
     );

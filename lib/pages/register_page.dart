@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../widgets/custom_button.dart';
 import '../widgets/input_field.dart';
+import '../theme/theme_data.dart';
 
 /// RegisterPage allows new users to create an account.
 class RegisterPage extends StatefulWidget {
@@ -37,7 +38,7 @@ class _RegisterPageState extends State<RegisterPage> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
-        backgroundColor: const Color(0xFFDC2626),
+        backgroundColor: AppTheme.errorColor,
         duration: const Duration(seconds: 2),
       ),
     );
@@ -95,7 +96,7 @@ class _RegisterPageState extends State<RegisterPage> {
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
         content: Text('Account successfully created!'),
-        backgroundColor: Color(0xFF10B981),
+        backgroundColor: AppTheme.successColor,
         duration: Duration(seconds: 2),
       ),
     );
@@ -107,7 +108,7 @@ class _RegisterPageState extends State<RegisterPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppTheme.backgroundColor,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(
@@ -129,11 +130,7 @@ class _RegisterPageState extends State<RegisterPage> {
 
               const Text(
                 'SleepLoop',
-                style: TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                  color: Color(0xFF1F2937),
-                ),
+                style: AppTheme.sectionTitleStyle,
               ),
 
               const SizedBox(height: 24),
@@ -142,11 +139,7 @@ class _RegisterPageState extends State<RegisterPage> {
                 alignment: Alignment.centerLeft,
                 child: Text(
                   'Create your account',
-                  style: TextStyle(
-                    fontSize: 22,
-                    fontWeight: FontWeight.bold,
-                    color: Color(0xFF1F2937),
-                  ),
+                  style: AppTheme.registerTitleStyle,
                 ),
               ),
 
@@ -171,11 +164,7 @@ class _RegisterPageState extends State<RegisterPage> {
                 children: [
                   const Text(
                     'First Name',
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: Color(0xFF374151),
-                    ),
+                    style: AppTheme.fieldLabelStyle,
                   ),
                   const SizedBox(height: 6),
                   CustomTextField(
@@ -193,11 +182,7 @@ class _RegisterPageState extends State<RegisterPage> {
                 children: [
                   const Text(
                     'Last Name',
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: Color(0xFF374151),
-                    ),
+                    style: AppTheme.fieldLabelStyle,
                   ),
                   const SizedBox(height: 6),
                   CustomTextField(
@@ -215,11 +200,7 @@ class _RegisterPageState extends State<RegisterPage> {
                 children: [
                   const Text(
                     'Email Address',
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: Color(0xFF374151),
-                    ),
+                    style: AppTheme.fieldLabelStyle,
                   ),
                   const SizedBox(height: 6),
                   CustomTextField(
@@ -238,11 +219,7 @@ class _RegisterPageState extends State<RegisterPage> {
                 children: [
                   const Text(
                     'Phone Number',
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: Color(0xFF374151),
-                    ),
+                    style: AppTheme.fieldLabelStyle,
                   ),
                   const SizedBox(height: 6),
                   CustomTextField(
@@ -261,33 +238,13 @@ class _RegisterPageState extends State<RegisterPage> {
                 children: [
                   const Text(
                     'Gender',
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: Color(0xFF374151),
-                    ),
+                    style: AppTheme.fieldLabelStyle,
                   ),
                   const SizedBox(height: 6),
                   DropdownButtonFormField<String>(
-                    value: _selectedGender,
-                    decoration: InputDecoration(
+                    initialValue: _selectedGender,
+                    decoration: const InputDecoration(
                       hintText: 'Select Gender',
-                      hintStyle: TextStyle(color: Colors.grey.shade400),
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 14,
-                      ),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        borderSide: BorderSide(color: Colors.grey.shade300),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        borderSide: const BorderSide(
-                          color: Color(0xFF0F172A),
-                          width: 1.5,
-                        ),
-                      ),
                     ),
                     items: const [
                       DropdownMenuItem(
@@ -320,11 +277,7 @@ class _RegisterPageState extends State<RegisterPage> {
                 children: [
                   const Text(
                     'Password',
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: Color(0xFF374151),
-                    ),
+                    style: AppTheme.fieldLabelStyle,
                   ),
                   const SizedBox(height: 6),
                   CustomTextField(
@@ -343,11 +296,7 @@ class _RegisterPageState extends State<RegisterPage> {
                 children: [
                   const Text(
                     'Confirm Password',
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: Color(0xFF374151),
-                    ),
+                    style: AppTheme.fieldLabelStyle,
                   ),
                   const SizedBox(height: 6),
                   CustomTextField(
@@ -374,10 +323,7 @@ class _RegisterPageState extends State<RegisterPage> {
                 children: [
                   const Text(
                     'Already have an account? ',
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: Color(0xFF6B7280),
-                    ),
+                    style: AppTheme.bodyStyle,
                   ),
                   GestureDetector(
                     onTap: () {
@@ -385,11 +331,7 @@ class _RegisterPageState extends State<RegisterPage> {
                     },
                     child: const Text(
                       'Login',
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.bold,
-                        color: Color(0xFF0F172A),
-                      ),
+                      style: AppTheme.linkStyle,
                     ),
                   ),
                 ],
